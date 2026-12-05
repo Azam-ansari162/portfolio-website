@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Responsive Breakpoints, Touch Targets & Overflow Audit
+   Breakpoints covered: 1280px+ (desktop), 768px (tablet), 375px (mobile)
+   ========================================================================== */
+
+/* Large Desktop Refinements (1280px+) */
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+/* Tablet & Small Desktop (<= 960px) */
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet & Mobile Viewports (<= 768px) */
+@media (max-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .section {
+    padding-block: var(--space-12);
+  }
+
+  .page-header {
+    padding-block: var(--space-10) var(--space-6);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    z-index: var(--z-overlay);
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--bg-secondary);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: opacity var(--transition-fast), transform var(--transition-fast),
+      visibility var(--transition-fast);
+  }
+
+  .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  /* Touch Targets >= 44px on Mobile/Tablet */
+  .nav__link {
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
+  }
+
+  .icon-btn,
+  .btn,
+  .filter-btn,
+  .back-to-top,
+  .footer-link,
+  .project-link,
+  .copy-btn,
+  .channel-item,
+  .field__input {
+    min-height: 2.75rem;
+  }
+
+  .icon-btn {
+    min-width: 2.75rem;
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav__link--active::after,
+  .nav__link[aria-current='page']::after {
+    left: var(--space-4);
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: 3px;
+    height: 1.125rem;
+    transform: translateY(-50%);
+  }
+
+  .grid--2,
+  .grid--3,
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+
+  .cta-box {
+    padding: var(--space-6);
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .toast {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+    justify-content: center;
+  }
+}
+
+/* Compact Mobile (<= 480px, including 375px viewports) */
+@media (max-width: 480px) {
+  .hero {
+    padding-block: var(--space-10);
+  }
+
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .spec-panel__body {
+    padding: var(--space-4);
+    font-size: var(--text-xs);
+  }
+
+  .channel-item {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .copy-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .back-to-top {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
